@@ -1,4 +1,6 @@
 from fastapi import FastAPI
+from app.routers import payments
+
 
 app = FastAPI(
     title="HTTP.LOL API",
@@ -6,7 +8,7 @@ app = FastAPI(
     version="1.0.0"
 )
 
-
+app.include_router(payments.router)
 @app.get("/health", tags=["Health"])
 def health_check():
     return {
