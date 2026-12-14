@@ -1,7 +1,8 @@
-
+import razorpay
 from datetime import datetime, timezone
-
 from fastapi import HTTPException, APIRouter, Depends
+from requests.exceptions import RequestException
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -57,19 +58,25 @@ def verify_payment(
     db: Session = Depends(get_db)
 ):
 
-    # Step 1: Find the existing order
-    existing_order = db.query(Order).filter(
-        Order.razorpay_order_id == payment.razorpay_order_id
-    ).first()
+    try:
+        existing_order = db.query(Order).filter(
+            Order.razorpay_order_id == payment.razorpay_order_id
+        ).first()
 
-    # Step 2: Check whether the order exists
+    except SQLAlchemyError:
+        db.rollback()
+
+        raise HTTPException(
+            status_code=503,
+            detail="Database temporarily unavailable"
+        )
+
     if existing_order is None:
         raise HTTPException(
             status_code=404,
             detail="Order not found"
         )
-
-    # Step 3: Verify payment signature
+    
     is_valid_signature = verify_payment_signature(
         existing_order.razorpay_order_id,
         payment.razorpay_payment_id,
@@ -82,12 +89,26 @@ def verify_payment(
             detail="Invalid payment signature"
         )
 
-    # Step 4: Fetch actual payment details
-    payment_details = fetch_payment(
-        payment.razorpay_payment_id
-    )
+    try:
+        payment_details = fetch_payment(
+            payment.razorpay_payment_id
+        )
 
-    # Step 5: Validate payment details
+    except razorpay.errors.BadRequestError:
+        raise HTTPException(
+            status_code=400,
+            detail="Unable to retrieve payment details"
+        )
+
+    except (
+        razorpay.errors.ServerError,
+        razorpay.errors.GatewayError,
+        RequestException
+    ):
+        raise HTTPException(
+            status_code=502,
+            detail="Payment service temporarily unavailable"
+        )
     is_valid_payment = validate_payment(
         payment_details,
         existing_order.razorpay_order_id,
@@ -100,27 +121,48 @@ def verify_payment(
             detail="Invalid payment details"
         )
 
-    # Step 6: Handle duplicate payment requests
-    if existing_order.status == "paid":
-        if existing_order.razorpay_payment_id == payment.razorpay_payment_id:
-            return PaymentVerifyResponse(
-                success=True,
-                message="Payment already verified"
+    try:
+        existing_order = db.query(Order).filter(
+            Order.razorpay_order_id == payment.razorpay_order_id
+        ).populate_existing().with_for_update().first()
+
+        if existing_order is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Order not found"
             )
 
+        if existing_order.status == "paid":
+            if existing_order.razorpay_payment_id == payment.razorpay_payment_id:
+                db.rollback()
+
+                return PaymentVerifyResponse(
+                    success=True,
+                    message="Payment already verified"
+                )
+
+            raise HTTPException(
+                status_code=409,
+                detail="Order already paid with a different payment"
+            )
+
+        existing_order.razorpay_payment_id = payment.razorpay_payment_id
+        existing_order.status = "paid"
+        existing_order.paid_at = datetime.now(timezone.utc)
+
+        db.commit()
+
+    except HTTPException:
+        db.rollback()
+        raise
+
+    except SQLAlchemyError:
+        db.rollback()
+
         raise HTTPException(
-            status_code=409,
-            detail="Order already paid with a different payment"
+            status_code=500,
+            detail="Failed to update payment status"
         )
-
-    # Step 7: Update PostgreSQL
-    existing_order.razorpay_payment_id = payment.razorpay_payment_id
-    existing_order.status = "paid"
-    existing_order.paid_at = datetime.now(timezone.utc)
-
-    db.commit()
-    db.refresh(existing_order)
-
     # Step 8: Return successful response
     return PaymentVerifyResponse(
         success=True,

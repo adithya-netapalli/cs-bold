@@ -253,3 +253,5 @@ backend/private/
 
 # Testing
 .pytest_cache/
+# Temporary payment testing
+test-payment.html
