@@ -1,383 +1,274 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HTTP.LOL - HTTP Status Codes</title>
-    <link rel="stylesheet" href="./css/style.css" />
-    <link rel="shortcut icon" href="#" type="image/x-icon" />
-    <script src="./js/script.js" defer></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Learn HTTP status codes and Git &amp; GitHub with simple explanations and relatable examples."
+    />
+    <title>CS Bold. - CS Fundamentals</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="data:," />
   </head>
-
-  <body>
-    <header>
-      <nav>
-        <h2 class="logo">HTTP.LOL</h2>
-        <button
-          type="button"
-          class="hamburger"
-          aria-expanded="false"
-          aria-controls="nav-menu"
-        >
-          ☰
-        </button>
-
-        <ul class="nav-links" id="nav-menu">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#explore">Explore Codes</a></li>
-          <!-- <li><a href="#quiz">Quiz</a></li> -->
-          <li><a href="#premium">Premium PDF</a></li>
-        </ul>
-
-        <button type="button" class="cta cta-nav">Get PDF - ₹9</button>
-      </nav>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+      <div class="wrap nav">
+        <a class="brand" href="#top">CS Bold.</a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="#explore">Explore</a><a href="#cheat-sheets">Cheat Sheets</a
+          ><a class="btn outline nav-cta" href="#explore"
+            >Start Learning <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+        <details class="mobile-menu">
+          <summary>
+            <span class="hamburger" aria-hidden="true"
+              ><span></span><span></span><span></span></span
+            ><span class="sr-only">Menu</span>
+          </summary>
+          <nav aria-label="Mobile navigation">
+            <a href="#explore">Explore</a>
+            <a href="#cheat-sheets">Cheat Sheets</a>
+            <a class="btn" href="#explore"
+              >Start Learning <span aria-hidden="true">→</span></a
+            >
+          </nav>
+        </details>
+      </div>
     </header>
-
-    <main>
-      <section class="hero" id="home">
-        <div class="hero-content">
-          <h1>
-            HTTP Status Codes,<br />
-            Without the Headache.
+    <main id="main">
+      <section class="hero" aria-labelledby="headline">
+        <div class="hero-inner">
+          <h1 id="headline">
+            Understand complex <br class="hero-break-desktop" />technical
+            <br class="hero-break-narrow" />concepts
+            <br class="hero-break-wide" />the simple way.
           </h1>
-          <p class="hero-description">
-            Understand HTTP status codes with simple explanations, <br />
-            real-world examples, and memes.
+          <p class="lead">
+            Learn the fundamentals of technology through simple explanations and
+            relatable examples.
           </p>
-          <a href="#explore" class="cta cta-primary anchor-style-removal">
-            Clear Your Confusion
-          </a>
-        </div>
-
-        <div class="hero-right">
-          <div class="hero-terminal">
-            <div class="terminal-request">
-              <span class="terminal-method">GET</span>
-              <span class="terminal-path">/api/users/999</span>
-            </div>
-
-            <p class="terminal-bracket">{</p>
-            <p class="terminal-key">
-              "status": <span class="terminal-number">404</span>,
-            </p>
-            <p class="terminal-key">
-              "error": <span class="terminal-string">"Not Found"</span>,
-            </p>
-            <p class="terminal-key">
-              "message":
-              <span class="terminal-message">"User dorakaledu bhayya!"</span>
-            </p>
-            <p class="terminal-bracket">}</p>
-          </div>
-          <!-- <div class="creator-credit">
-            <span class="creator-img"
-              ><img src="./images/image.png" alt=""
-            /></span>
-            <span class="creator-name"><b>Built by Adithya</b></span>
-          </div> -->
+          <a class="btn" href="#explore"
+            >Start Learning <span aria-hidden="true">→</span></a
+          >
         </div>
       </section>
-      <section class="explore-codes" id="explore">
-        <div class="section-heading">
-          <h2>
-            <span>Popular</span>
-            <span class="light-color">HTTP Status Codes</span>
+      <section
+        class="wrap modules"
+        id="explore"
+        aria-labelledby="explore-title"
+      >
+        <div class="section-head">
+          <h2 id="explore-title">
+            Essential concepts every developer should know.
           </h2>
-          <p>
-            Learn 12 popular HTTP status codes through simple explanations and
-            Telugu examples.
-          </p>
+          <p>Build a strong foundation, one concept at a time.</p>
         </div>
-
-        <div class="codes-container">
-          <div class="code-card">
-            <h3 class="code-number success">200</h3>
-            <h3>OK</h3>
-            <span class="code-category success">2xx · Success</span>
-            <p class="code-meme">"Adigindi ichesa ra, inka enti!"</p>
-            <a href="/codes/200" class="view-details">View details</a>
-          </div>
-
-          <div class="code-card">
-            <h3 class="code-number success">201</h3>
-            <h3>Created</h3>
-            <span class="code-category success">2xx · Success</span>
-            <p class="code-meme">"Adigina kottha thing create chesesa ra!"</p>
-            <a href="/codes/201" class="view-details">View details</a>
-          </div>
-
-          <div class="code-card">
-            <h3 class="code-number redirection">301</h3>
-            <h3>Moved Permanently</h3>
-            <span class="code-category redirection">3xx · Redirection</span>
-            <p class="code-meme">
-              "Aa illu khali chesam ra, kotha address ki permanent ga shift
-              ayyam."
+        <div class="cards">
+          <article class="module">
+            <img
+              src="images/http-explore-lesson.svg"
+              width="1000"
+              height="500"
+              alt="429 Too Many Requests example with a Telugu meme and Retry-After: 30"
+            />
+            <h3>HTTP Status Codes</h3>
+            <p>
+              Understand what HTTP status codes mean, why they occur, and when
+              to use them, with Telugu movie memes and real API examples.
             </p>
-            <a href="/codes/301" class="view-details">View details</a>
-          </div>
-
-          <div class="code-card">
-            <h3 class="code-number redirection">302</h3>
-            <h3>Found</h3>
-            <span class="code-category redirection">3xx · Redirection</span>
-            <p class="code-meme">
-              "Ippatiki pakkintlo unnam, kaani malli vasthamu."
+            <a class="text-link" href="http-status-codes.html"
+              >Explore HTTP Status Codes <span aria-hidden="true">→</span></a
+            >
+          </article>
+          <article class="module">
+            <img
+              src="images/git-explore-flow.svg"
+              width="1000"
+              height="500"
+              alt="Git branch diagram showing a commit, push, pull request and merge"
+            />
+            <h3>Git &amp; GitHub</h3>
+            <p>
+              Understand version control, essential Git commands, and how
+              developers collaborate using GitHub.
             </p>
-            <a href="/codes/302" class="view-details">View details</a>
-          </div>
-
-          <div class="code-card">
-            <h3 class="code-number client-error">400</h3>
-            <h3>Bad Request</h3>
-            <span class="code-category client-error">4xx · Client Error</span>
-            <p class="code-meme">
-              "Em adiguthunnavo ardham kaavatledu ra, request sariga pampu."
-            </p>
-            <a href="/codes/400" class="view-details">View details</a>
-          </div>
-
-          <div class="code-card">
-            <h3 class="code-number client-error">401</h3>
-            <h3>Unauthorized</h3>
-            <span class="code-category client-error">4xx · Client Error</span>
-            <p class="code-meme">"Nuvvu evaru ra? Mundu login avvu!"</p>
-            <a href="/codes/401" class="view-details">View details</a>
-          </div>
-
-          <div class="code-card">
-            <h3 class="code-number client-error">403</h3>
-            <h3>Forbidden</h3>
-            <span class="code-category client-error">4xx · Client Error</span>
-            <p class="code-meme">
-              "Nuvvu evaro telusu, kaani lopaliki ravadaniki permission ledu."
-            </p>
-            <a href="/codes/403" class="view-details">View details</a>
-          </div>
-
-          <div class="code-card">
-            <h3 class="code-number client-error">404</h3>
-            <h3>Not Found</h3>
-            <span class="code-category client-error">4xx · Client Error</span>
-            <p class="code-meme">
-              "Nuvvu vetukuthunnav... kaani server daggara adi ledu ra!"
-            </p>
-            <a href="/codes/404" class="view-details">View details</a>
-          </div>
-
-          <div class="code-card">
-            <h3 class="code-number client-error">429</h3>
-            <h3>Too Many Requests</h3>
-            <span class="code-category client-error">4xx · Client Error</span>
-            <p class="code-meme">
-              "Aagu ra babu! Okesari inni requests aa? Konchem rest teesko."
-            </p>
-            <a href="./codes/429.html" class="view-details">View details</a>
-          </div>
-
-          <div class="code-card">
-            <h3 class="code-number server-error">500</h3>
-            <h3>Internal Server Error</h3>
-            <span class="code-category server-error">5xx · Server Error</span>
-            <p class="code-meme">
-              "Server lo edo pedda godava jarigindi, nee tappu kaadu bava."
-            </p>
-            <a href="/codes/500" class="view-details">View details</a>
-          </div>
-
-          <div class="code-card">
-            <h3 class="code-number server-error">502</h3>
-            <h3>Bad Gateway</h3>
-            <span class="code-category server-error">5xx · Server Error</span>
-            <p class="code-meme">
-              "Madhyalo unna server wrong response techindi ra!"
-            </p>
-            <a href="/codes/502" class="view-details">View details</a>
-          </div>
-
-          <div class="code-card">
-            <h3 class="code-number server-error">503</h3>
-            <h3>Service Unavailable</h3>
-            <span class="code-category server-error">5xx · Server Error</span>
-            <p class="code-meme">
-              "Server busy ga undi leda maintenance lo undi, tarvatha raa."
-            </p>
-            <a href="/codes/503" class="view-details">View details</a>
-          </div>
+            <a class="text-link" href="git-github.html"
+              >Explore Git &amp; GitHub <span aria-hidden="true">→</span></a
+            >
+          </article>
         </div>
       </section>
-
-      <section class="categories-section" id="categories">
-        <div class="categories-container">
-          <div class="categories-heading">
-            <h2>
-              <span>Explore by </span><span class="light-color">Category</span>
-            </h2>
-            <p>Understand HTTP status codes through five simple categories.</p>
+      <section class="store" id="cheat-sheets" aria-labelledby="sheets-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="sheets-title">Cheat Sheets</h2>
+            <p>
+              A quick reference for when you need the answer, not the whole
+              lesson.
+            </p>
           </div>
-
-          <div class="categories-grid">
-            <div class="category-card">
-              <img
-                src="./images/1xx-category.jpg"
-                alt="1xx Informational category meme"
-              />
-              <div class="category-content">
-                <span>1XX</span>
-                <h3>Informational</h3>
-                <p>
-                  The server has received the request and is continuing to
-                  process it.
-                </p>
+          <div class="product-grid">
+            <article class="product product--http" aria-labelledby="offer-http">
+              <div class="sheet-art" aria-hidden="true">
+                <span class="sheet-icon">&lt;&gt;</span
+                ><strong>HTTP Status Codes</strong>
               </div>
+              <div class="product-info">
+                <p class="label">PDF CHEAT SHEET</p>
+                <h3 id="offer-http">HTTP Status Codes</h3>
+                <p>
+                  30 useful codes with Telugu movie memes and example API
+                  responses.
+                </p>
+                <div class="buy">
+                  <strong class="price">₹15</strong
+                  ><span>One-time purchase</span>
+                </div>
+                <a
+                  class="btn"
+                  href="#checkout-http"
+                  aria-label="View Checkout for HTTP Status Codes"
+                  >View Checkout <span aria-hidden="true">→</span></a
+                >
+              </div>
+            </article>
+            <article class="product product--git" aria-labelledby="offer-git">
+              <div class="sheet-art" aria-hidden="true">
+                <span class="sheet-icon">&gt;_</span
+                ><strong>Git &amp; GitHub</strong>
+              </div>
+              <div class="product-info">
+                <p class="label">PDF CHEAT SHEET</p>
+                <h3 id="offer-git">Git &amp; GitHub</h3>
+                <p>
+                  Essential Git commands, branches, and the GitHub pull request
+                  workflow.
+                </p>
+                <div class="buy">
+                  <strong class="price">₹25</strong
+                  ><span>One-time purchase</span>
+                </div>
+                <a
+                  class="btn"
+                  href="#checkout-git"
+                  aria-label="View Checkout for Git &amp; GitHub"
+                  >View Checkout <span aria-hidden="true">→</span></a
+                >
+              </div>
+            </article>
+            <article
+              class="product product--combo"
+              aria-labelledby="offer-combo"
+            >
+              <div class="sheet-art" aria-hidden="true">
+                <span class="sheet-icon">2×</span
+                ><strong>Both cheat sheets</strong>
+              </div>
+              <div class="product-info">
+                <p class="label">BUNDLE · SAVE ₹11</p>
+                <h3 id="offer-combo">Developer Essentials Combo</h3>
+                <p>
+                  Get both PDFs together for ₹11 less than buying them
+                  separately.
+                </p>
+                <div class="buy">
+                  <strong class="price">₹29</strong
+                  ><span>One-time purchase</span>
+                </div>
+                <a
+                  class="btn"
+                  href="#checkout-combo"
+                  aria-label="View Checkout for Developer Essentials Combo"
+                  >View Checkout <span aria-hidden="true">→</span></a
+                >
+              </div>
+            </article>
+          </div>
+          <div class="checkout" id="checkout-http" tabindex="-1">
+            <div>
+              <p class="label">CHECKOUT PREVIEW</p>
+              <h3>HTTP Status Codes PDF</h3>
+              <p>
+                Payments are off in this preview. No details are collected and
+                no charge will be made.
+              </p>
             </div>
-
-            <div class="category-card">
-              <img
-                src="./images/2xx-category.jpeg"
-                alt="2xx Success category meme"
-              />
-              <div class="category-content">
-                <span>2XX</span>
-                <h3>Success</h3>
-                <p>
-                  The request was successfully received, understood, and
-                  processed by the server.
-                </p>
-              </div>
+            <div class="checkout-total">
+              <span>Total</span><strong>₹15</strong
+              ><button class="btn" disabled>Payment unavailable</button>
             </div>
-
-            <div class="category-card">
-              <img
-                src="./images/3xx-category.jpg"
-                alt="3xx Redirection category meme"
-              />
-              <div class="category-content">
-                <span>3XX</span>
-                <h3>Redirection</h3>
-                <p>
-                  The client needs to take another action, usually by accessing
-                  a different URL.
-                </p>
-              </div>
+          </div>
+          <div class="checkout" id="checkout-git" tabindex="-1">
+            <div>
+              <p class="label">CHECKOUT PREVIEW</p>
+              <h3>Git &amp; GitHub PDF</h3>
+              <p>
+                Payments are off in this preview. No details are collected and
+                no charge will be made.
+              </p>
             </div>
-
-            <div class="category-card">
-              <img
-                src="./images/4xx-category.jpg"
-                alt="4xx Client Error category meme"
-              />
-              <div class="category-content">
-                <span>4XX</span>
-                <h3>Client Error</h3>
-                <p>
-                  The request has an issue, such as invalid information or
-                  insufficient permission.
-                </p>
-              </div>
+            <div class="checkout-total">
+              <span>Total</span><strong>₹25</strong
+              ><button class="btn" disabled>Payment unavailable</button>
             </div>
-
-            <div class="category-card">
-              <img
-                src="./images/5xx-category.jpg"
-                alt="5xx Server Error category meme"
-              />
-              <div class="category-content">
-                <span>5XX</span>
-                <h3>Server Error</h3>
-                <p>
-                  The server encountered a problem while trying to process a
-                  valid request.
-                </p>
-              </div>
+          </div>
+          <div class="checkout" id="checkout-combo" tabindex="-1">
+            <div>
+              <p class="label">CHECKOUT PREVIEW</p>
+              <h3>Developer Essentials Combo</h3>
+              <p>
+                Payments are off in this preview. No details are collected and
+                no charge will be made.
+              </p>
+            </div>
+            <div class="checkout-total">
+              <span>Total</span><strong>₹29</strong
+              ><button class="btn" disabled>Payment unavailable</button>
             </div>
           </div>
         </div>
       </section>
-
-      <section class="premium-section" id="premium">
-        <div class="premium-container">
-          <div class="premium-heading">
-            <h2>
-              <span>Learn for free.</span>
-              <span class="light-color">Go further with PDF.</span>
-            </h2>
-            <p>Choose how you want to learn HTTP status codes.</p>
-          </div>
-
-          <div class="pricing-grid">
-            <div class="pricing-card">
-              <div class="pricing-content">
-                <span class="plan-label">FREE</span>
-                <h3>Explore Online</h3>
-                <p class="plan-description">
-                  Learn HTTP status codes directly on the website.
-                </p>
-
-                <h4>₹0 <span>/ forever</span></h4>
-
-                <ul class="plan-features">
-                  <li>12 Popular HTTP status codes</li>
-                  <li>Simple explanations</li>
-                  <li>Telugu examples and memes</li>
-                  <li>Free online access</li>
-                </ul>
-              </div>
-
-              <a href="#explore" class="plan-button anchor-style-removal">
-                Explore for free
-              </a>
-            </div>
-
-            <div class="pricing-card premium-card">
-              <div class="pricing-content">
-                <span class="plan-label">PREMIUM</span>
-                <h3>HTTP.LOL PDF</h3>
-                <p class="plan-description">
-                  A handy reference for learning and quick revision.
-                </p>
-
-                <h4>₹9 <span>/ one-time</span></h4>
-
-                <ul class="plan-features">
-                  <li>30 HTTP status codes</li>
-                  <li>Organized by status code category</li>
-                  <li>English and Telugu explanations</li>
-                  <li>Real-world examples and API responses</li>
-                </ul>
-              </div>
-
-              <button type="button" class="cta plan-button">
-                Get PDF — ₹9
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <footer class="footer">
-        <div class="footer-container">
-          <div class="footer-top">
-            <a href="#home" class="footer-logo">HTTP.LOL</a>
-
-            <p class="footer-tagline">HTTP status codes, made simple.</p>
-          </div>
-
-          <div class="footer-divider"></div>
-
-          <div class="footer-bottom">
-            <p class="footer-copyright">
-              © 2026 HTTP.LOL. All rights reserved.
-            </p>
-
-            <nav class="footer-links" aria-label="Footer navigation">
-              <a href="#explore">Explore</a>
-              <a href="#categories">Categories</a>
-              <a href="#premium">Premium PDF</a>
-            </nav>
-          </div>
-        </div>
-      </footer>
     </main>
+    <footer class="footer">
+      <div class="wrap">
+        <nav class="footer-policies" aria-label="Policies">
+          <a href="site-info.html#privacy">Privacy Policy</a
+          ><a href="site-info.html#terms">Terms &amp; Conditions</a>
+        </nav>
+        <nav class="footer-social" aria-label="Social links">
+          <a
+            href="https://www.linkedin.com/in/adithya-netapalli/"
+            aria-label="LinkedIn profile"
+            ><svg
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="currentColor"
+            >
+              <path
+                d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM8.1 19H5.2V9.7h2.9V19ZM6.7 8.4a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-2.9v-4.5c0-1.1 0-2.5-1.5-2.5s-1.7 1.2-1.7 2.4V19H10V9.7h2.8V11h.1a3 3 0 0 1 2.7-1.5c2.9 0 3.4 1.9 3.4 4.3V19Z"
+              /></svg></a
+          ><a
+            href="https://github.com/adithya-netapalli"
+            aria-label="GitHub profile"
+            ><svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="currentColor"
+            >
+              <path
+                d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.97 0 0 .95-.3 3.09 1.16a10.76 10.76 0 0 1 5.63 0c2.14-1.46 3.08-1.16 3.08-1.16.62 1.54.24 2.69.12 2.97.72.79 1.16 1.8 1.16 3.03 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.1v3.08c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"
+              /></svg
+          ></a>
+        </nav>
+        <p class="copyright">© 2026 CS Bold. All rights reserved.</p>
+      </div>
+    </footer>
   </body>
 </html>
