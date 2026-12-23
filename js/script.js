@@ -1,18 +1,21 @@
-const hamburger = document.querySelector(".hamburger");
-const navLinks = document.querySelector(".nav-links");
-
-hamburger.addEventListener("click", function () {
-  navLinks.classList.toggle("active");
-  if (navLinks.classList.contains("active") === true) {
-    hamburger.setAttribute("aria-expanded", "true");
-  } else {
-    hamburger.setAttribute("aria-expanded", "false");
-  }
-});
-
-navLinks.querySelectorAll("a").forEach(function (link) {
-  link.addEventListener("click", function () {
-    navLinks.classList.remove("active");
-    hamburger.setAttribute("aria-expanded", "false");
+for (const example of document.querySelectorAll('.http-example')) {
+  const button = example.querySelector('.http-copy-code');
+  const code = example.querySelector('pre code');
+  const status = example.querySelector('.http-copy-status');
+  if (!button || !code || !status || !navigator.clipboard?.writeText) continue;
+  button.hidden = false;
+  let reset;
+  button.addEventListener('click', async () => {
+    clearTimeout(reset);
+    status.textContent = '';
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = 'Copied!';
+      status.textContent = 'API example copied.';
+    } catch {
+      button.textContent = 'Try again';
+      status.textContent = 'Could not copy. Try again or select the code to copy it manually.';
+    }
+    reset = setTimeout(() => { button.textContent = 'Copy code'; }, 1800);
   });
-});
+}
