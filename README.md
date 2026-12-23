@@ -1,2 +1,3 @@
-# http-lol
-HTTP status codes explained simply, with real-world API examples and Telugu developer memes.
+# cs-bold
+
+CS Bold. is a practical learning platform for building strong computer science fundamentals, from core concepts to code.
