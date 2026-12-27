@@ -1,0 +1,26 @@
+.git-guide{max-width:800px;padding-bottom:clamp(38px,5vw,64px)}
+.git-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 22px}
+.git-steps a{display:flex;gap:8px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:7px;min-height:48px}
+.git-steps a:hover{background:#f8f6fd}
+.git-steps span,.git-kicker{color:#593b94;background:#eee8ff;font:700 .78rem/1.2 ui-monospace,monospace;padding:5px 7px;border-radius:5px}
+.git-step,.git-finish{border:1px solid var(--line);border-radius:9px;padding:clamp(16px,4vw,28px);margin-bottom:16px;min-width:0;scroll-margin-top:22px}
+.git-kicker{display:inline-block;margin-bottom:10px}
+.git-step p:not(.git-kicker),.git-finish p{margin-top:10px;color:var(--muted)}
+.git-step pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.91rem;background:#f5f5f7;padding:14px;margin:12px 0;border-radius:6px}
+.git-step code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.git-step .git-check{background:#edf7f1;padding:11px 13px;border-radius:6px;color:var(--ink)}
+.git-step ol{margin:12px 0;padding-left:24px}
+.git-step li+li{margin-top:7px}
+.git-finish{background:#f5f5f7;margin-bottom:0}
+.git-finish .text-link{margin-top:8px}
+@media(max-width:660px){.git-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.git-steps a{padding:8px}}
+@media(max-width:660px){
+  .git-steps{align-items:stretch;gap:10px;margin-bottom:28px}
+  .git-steps a{padding:10px;line-height:1.3}
+  .git-step,.git-finish{padding:20px;margin-bottom:22px;line-height:1.65}
+  .git-step p:not(.git-kicker),.git-finish p{margin-top:14px}
+  .git-step pre{margin-block:16px}
+  .git-step ol{margin-block:16px}
+  .git-step li + li{margin-top:12px}
+  .git-finish{margin-bottom:0}
+}
