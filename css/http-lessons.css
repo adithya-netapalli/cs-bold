@@ -1,0 +1,64 @@
+.family-1{--family-pastel:#eee8ff;--family-ink:#6240a4}
+.family-2{--family-pastel:#dff4e9;--family-ink:#246448}
+.family-3{--family-pastel:#e2efff;--family-ink:#285b91}
+.family-4{--family-pastel:#ffebd7;--family-ink:#85471d}
+.family-5{--family-pastel:#fce6ea;--family-ink:#943d55}
+.http-back{margin-top:clamp(12px,2vw,25px)}
+.http-learning .http-intro{padding:clamp(30px,5vw,60px) 18px clamp(36px,6vw,65px)}
+.http-intro .lead{margin-bottom:0}
+.http-section{margin-bottom:clamp(42px,6vw,70px)}
+.http-learning h2{font-size:clamp(1.55rem,3.1vw,2.3rem);font-weight:600}
+@media(min-width:1100px){.http-learning h2{font-size:clamp(1.55rem,2.9vw,2.15rem)}}
+.http-families{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.75rem),1fr));gap:12px}
+.http-family,.http-code{border:1px solid var(--line);border-radius:8px;background:#fff}
+.http-family{padding:16px;display:grid;align-content:start;justify-items:start;gap:8px}
+.http-family p,.http-code p,.http-explain p,.http-example p,.http-meme figcaption{color:var(--muted)}
+.http-chip{display:inline-flex;align-items:center;justify-content:center;width:max-content;padding:4px 9px;border-radius:5px;background:var(--family-pastel);color:var(--family-ink);font:700 .9rem/1.3 ui-monospace,monospace;white-space:nowrap}
+.http-group{margin:22px 0;scroll-margin-top:26px}
+.http-group h3{margin-bottom:10px}
+.http-group ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.http-code{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:12px;padding:14px;height:100%}
+.http-code:hover,a.http-family:hover{border-color:var(--family-ink);background:var(--wash)}
+.http-code h4{font-size:1.37rem;font-weight:700;line-height:1.2;letter-spacing:-.036em;margin:0 0 4px}
+.http-chevron{font-size:1.35rem;line-height:1}
+.http-detail{max-width:900px;padding-bottom:52px}
+.http-meta{margin-bottom:16px;text-align:center}
+.http-detail-grid{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(20px,4vw,42px)}
+.http-explain p,.http-example p{margin-top:8px}
+.http-explain h3,.http-example h3{margin-top:20px}
+.http-meme{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.http-meme figcaption{padding:9px 12px;font-size:.88rem}
+.http-example{margin-top:32px;border:1px solid var(--line);border-radius:8px;padding:clamp(15px,3vw,24px)}
+.http-example pre{background:var(--wash);border-radius:5px;font-size:.89rem;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 0}
+.http-example code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.http-prev-next{justify-content:space-between;flex-wrap:wrap;margin-top:22px}
+@media(max-width:660px){.http-group ul,.http-detail-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.http-families{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.http-family{padding:11px}}
+@media(max-width:370px){.http-families{grid-template-columns:minmax(0,1fr)}}
+
+@media(max-width:660px){
+  .http-learning .http-intro{padding-bottom:42px}
+  .http-section{margin-bottom:50px}
+  .http-families{gap:12px}
+  .http-family{padding:13px;gap:9px;overflow-wrap:anywhere}
+  .http-family:last-child{grid-column:1/-1}
+  .http-group{margin-block:28px}
+  .http-group h3{margin-bottom:13px}
+  .http-group ul{gap:12px}
+  .http-code{padding:15px 13px;gap:12px}
+  .http-code h4{margin-bottom:6px;overflow-wrap:anywhere}
+  .http-meta{margin-bottom:23px}
+  .http-detail-grid{gap:27px}
+  .http-explain p,.http-example p{margin-top:12px;line-height:1.65}
+  .http-explain h3,.http-example h3{margin-top:23px}
+  .http-example{margin-top:36px;padding:17px}
+  .http-example pre{margin-top:13px}
+  .http-prev-next{gap:10px 20px;margin-top:25px}
+  .http-prev-next a{min-height:44px}
+}
+
+.http-example-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px}
+.http-copy-code{flex:none;min-width:91px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:inherit;font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
+.http-copy-code:hover{background:var(--wash)}
+.http-copy-code:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.http-copy-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
